@@ -6,7 +6,7 @@ foreach (var day in days)
 
     object result = day switch
     {
-        1 => Day01.Solve(input),
+        1 => ("Part 1: " + Day01.PartOne(input),"Part 2:" + Day01.PartTwo(input)),
         // 2 => Day02.Solve(input),
         // 3 => Day03.Solve(input),
         // 4 => Day04.Solve(input),
