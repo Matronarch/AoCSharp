@@ -1,6 +1,11 @@
 static class Day02
 {
-    public static string Solve(string input)
+    public static string PartOne(string input)
+    {
+        return "";
+    }
+
+    public static string PartTwo(string input)
     {
         return "";
     }
