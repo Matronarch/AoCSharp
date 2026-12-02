@@ -21,14 +21,29 @@ static class Day02
             };
 
             distance += (currentWaypointValue - previousWaypointValue) > 0 ? currentWaypointValue - previousWaypointValue : currentWaypointValue - previousWaypointValue + 6;
+            
             previousWaypointValue = currentWaypointValue;
         }
 
         return distance;
     }
 
-    public static string PartTwo(string input)
+    public static int PartTwo(string input)
     {
-        return "";
+        string order = "rvbgyo";
+        string waypoints = "";
+        
+        for(int i = 0; i < order.Length; i++)
+        {
+            foreach(char waypoint in input)
+            {
+                if(waypoint == order[i])
+                {
+                    waypoints += waypoint;
+                }
+            }
+        }
+
+        return PartOne(waypoints);
     }
 }
