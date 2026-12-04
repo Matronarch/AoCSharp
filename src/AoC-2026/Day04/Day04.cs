@@ -9,7 +9,7 @@ static class Day04
         foreach(string barcode in barcodes){
             for(int i = 1; i <= barcode.Length; i++){
                 bool match = true;
-                
+
                 for(int j = 0; j < i; j++)
                 {
                     int pointer = barcode.Length - j - 1;
@@ -32,9 +32,11 @@ static class Day04
         return totalInstructions;
     }
 
-    public static string PartTwo(string input)
+    public static int PartTwo(string input)
     {
-        return "";
+        string barcode = input.Replace("\n", "");
+    
+        return PartOne(barcode);
     }
 
     public static bool ValidateInstruction(string barcode, int instructionLength, char expectedResponse, int pointer)
