@@ -6,7 +6,7 @@ static class Day01
         Array.Sort(splitIds);
 
         int[] maxOccurences = new int[3];
-        List<int> applicableIds = new List<int>();
+        List<int> applicableIds = new();
 
         int pointer = 0;
 
@@ -48,7 +48,7 @@ static class Day01
         Array.Sort(splitIds);
 
         int[] minOccurences = {int.MaxValue,int.MaxValue,int.MaxValue};
-        List<int> applicableIds = new List<int>();
+        List<int> applicableIds = new();
 
         int pointer = 0;
 

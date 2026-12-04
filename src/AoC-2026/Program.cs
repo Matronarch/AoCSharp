@@ -9,7 +9,7 @@ foreach (var day in days)
         1 => ("Part 1: " + Day01.PartOne(input),"Part 2:" + Day01.PartTwo(input)),
         2 => ("Part 1: " + Day02.PartOne(input),"Part 2:" + Day02.PartTwo(input)),
         3 => ("Part 1: " + Day03.PartOne(input),"Part 2:" + Day03.PartTwo(input)),
-        // 4 => ("Part 1: " + Day04.PartOne(input),"Part 2:" + Day04.PartTwo(input)),
+        4 => ("Part 1: " + Day04.PartOne(input),"Part 2:" + Day04.PartTwo(input)),
         // 5 => ("Part 1: " + Day05.PartOne(input),"Part 2:" + Day05.PartTwo(input)),
         // 6 => ("Part 1: " + Day06.PartOne(input),"Part 2:" + Day06.PartTwo(input)),
         // 7 => ("Part 1: " + Day07.PartOne(input),"Part 2:" + Day07.PartTwo(input)),
