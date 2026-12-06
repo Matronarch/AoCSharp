@@ -5,7 +5,7 @@ static class Day05
         int totalNumbers = 0;
         HashSet<int> distinctNumbers = [0];
 
-        string[] commands = input.Split(" ");
+        string[] commands = input.Replace("[", "").Replace("]", "").Split(" ");
 
         for(int i = -1; i < commands.Length; i++)
         {
@@ -39,22 +39,31 @@ static class Day05
 
     public static int ButtonResponse(string command, int currentNumber)
     {
-        if(currentNumber == 0)
+        if(command.Contains("->"))
         {
-            if(command.Length > 3 && !command.Contains("0->"))
-            {
-                return 0;
-            }
+            string[] swappedValues = command.Split("->");
+            string updatedNumber = currentNumber.ToString().Replace(swappedValues[0], swappedValues[1]);
 
-            if(command.Length == 3)
-            {
-                return int.Parse(command[1].ToString());
-            }
+            return int.Parse(updatedNumber);
+        }
+
+        if (command.Contains('/'))
+        {
+            int divisor = int.Parse(command[1..]);
+
+            return currentNumber / divisor;
+        }
+
+        if (command.Contains('*'))
+        {
+            int multiplier = int.Parse(command[1..]);
+
+            return currentNumber * multiplier;
         }
 
         switch (command)
         {
-            case "[oct]":
+            case "oct":
                 int place = 1;
                 int octalNumber = 0;
 
@@ -67,27 +76,19 @@ static class Day05
 
                 return octalNumber;
             
-            case "[bksp]":
-                if(currentNumber < 10) { return 0; }
+            case "bksp":
+                if(currentNumber < 10){ return 0; }
 
-                string number = currentNumber.ToString();
-                number = number.Remove(number.Length - 1);
-                return int.Parse(number);
-        }
+                string updatedNumber = currentNumber.ToString()[..^1];
 
-        if(command.Contains("->")){
-                string number = currentNumber.ToString().Replace(command[1], command[4]);
-                return int.Parse(number);
-        }
-        if(command.Length == 3){
-                string number = currentNumber.ToString() + command[1];
-                return int.Parse(number);
-        }
-        
-        if(command.Contains('/')){ return currentNumber / int.Parse(command[2].ToString()); }
+                return int.Parse(updatedNumber);
 
-        if(command.Contains('*')){ return currentNumber * int.Parse(command[2].ToString()); }
-                
-        return int.MinValue; 
+            default:
+                if(currentNumber == 0){ return int.Parse(command); }
+
+                updatedNumber = currentNumber.ToString() + command;
+
+                return int.Parse(updatedNumber);
+        }
     }
 }
