@@ -2,85 +2,48 @@ static class Day01
 {
     public static int PartOne(string input)
     {
-        string[] splitIds = input.Split("\n");
-        Array.Sort(splitIds);
+        int multipliedOccurences = 1;
 
-        int[] maxOccurences = new int[3];
-        List<int> applicableIds = new();
+        var sortedIdOccurences = GetIdOccurences(input).OrderByDescending(id => id.Value).ToList();
 
-        int pointer = 0;
-
-        while(pointer < splitIds.Length)
+        for(int i = 0; i < Math.Min(3, sortedIdOccurences.Count); i++)
         {
-            int currentOccurences = 1;  
-
-            while(pointer + 1 < splitIds.Length && splitIds[pointer] == splitIds[pointer + 1])
-            {
-                currentOccurences++;
-                pointer++;
-            }
-
-            if(currentOccurences > maxOccurences[0])
-            {
-                int id = int.Parse(splitIds[pointer]);
-
-                if(currentOccurences > maxOccurences[2])
-                {
-                    applicableIds.Insert(0, id);
-                } else if(currentOccurences > maxOccurences[1])
-                {
-                    applicableIds.Insert(1, id);
-                } else {applicableIds.Insert(2,id);}
-
-                maxOccurences[0] = currentOccurences;
-                Array.Sort(maxOccurences);
-            }
-
-            pointer++;
+            multipliedOccurences *= sortedIdOccurences[i].Key;
         }
 
-        return applicableIds[0] * applicableIds[1] * applicableIds[2];
+        return multipliedOccurences;
     }
 
     public static int PartTwo(string input)
     {
-        string[] splitIds = input.Split("\n");
-        Array.Sort(splitIds);
+        int multipliedOccurences = 1;
 
-        int[] minOccurences = {int.MaxValue,int.MaxValue,int.MaxValue};
-        List<int> applicableIds = new();
+        var sortedIdOccurences = GetIdOccurences(input).OrderBy(id => id.Value).ToList();
 
-        int pointer = 0;
-
-        while(pointer < splitIds.Length)
+        for(int i = 0; i < Math.Min(3, sortedIdOccurences.Count); i++)
         {
-            int currentOccurences = 1;  
-
-            while(pointer + 1 < splitIds.Length && splitIds[pointer] == splitIds[pointer + 1])
-            {
-                currentOccurences++;
-                pointer++;
-            }
-
-            if(currentOccurences < minOccurences[2])
-            {
-                int id = int.Parse(splitIds[pointer]);
-
-                if(currentOccurences < minOccurences[0])
-                {
-                    applicableIds.Insert(0,id);
-                } else if(currentOccurences < minOccurences[1])
-                {
-                    applicableIds.Insert(1,id);
-                } else {applicableIds.Insert(2,id);}
-
-                minOccurences[2] = currentOccurences;
-                Array.Sort(minOccurences);
-            }
-
-            pointer++;
+            multipliedOccurences *= sortedIdOccurences[i].Key;
         }
 
-        return applicableIds[0] * applicableIds[1] * applicableIds[2];
+        return multipliedOccurences;
+    }
+
+    public static Dictionary<int, int> GetIdOccurences(string idList)
+    {
+        Dictionary<int, int> idOccurences = [];
+
+        string[] splitIds = idList.Split("\n");
+
+        foreach(string id in splitIds)
+        {
+            int parsedId = int.Parse(id);
+
+            if (!idOccurences.TryAdd(parsedId, 1))
+            {
+                idOccurences[parsedId] += 1;
+            }
+        }
+
+        return idOccurences;
     }
 }
