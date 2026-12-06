@@ -32,9 +32,21 @@ static class Day05
         return totalNumbers;
     }
 
-    public static string PartTwo(string input)
+    public static int PartTwo(string input)
     {
-        return "";
+        int totalNumbers = 0;
+        HashSet<int> distinctNumbers = [0];
+
+        string[] commands = input.Replace("[", "").Replace("]", "").Split(" ");
+
+        distinctNumbers = FindNumbers(commands, distinctNumbers, 0);
+
+        foreach(int number in distinctNumbers)
+        {
+            totalNumbers += number;
+        }
+
+        return totalNumbers;
     }
 
     public static int ButtonResponse(string command, int currentNumber)
@@ -90,5 +102,28 @@ static class Day05
 
                 return int.Parse(updatedNumber);
         }
+    }
+
+    public static HashSet<int> FindNumbers(string[] commands, HashSet<int> previousDistinctNumbers, int oldHashLength)
+    {
+        int previousHashLength = previousDistinctNumbers.Count;
+
+        if(oldHashLength == previousHashLength){ return previousDistinctNumbers; }
+
+        HashSet<int> currentDistinctNumbers = previousDistinctNumbers;
+
+        for(int i = oldHashLength; i < previousHashLength; i++)
+        {
+            int newDistinct = previousDistinctNumbers.ElementAt(i);
+
+            foreach(string command in commands)
+            {
+                int newNumber = ButtonResponse(command, newDistinct);
+
+                if(newNumber < 10000){ currentDistinctNumbers.Add(newNumber); }
+            }
+        }
+
+        return FindNumbers(commands, currentDistinctNumbers, previousHashLength);
     }
 }
